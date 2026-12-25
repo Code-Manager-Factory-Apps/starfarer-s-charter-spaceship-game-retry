@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Starfarer's Charter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <canvas id="space-canvas" aria-label="Starfarer's Charter Open Space View"></canvas>
+
+    <!-- Top Telemetry & Navigation HUD -->
+    <header id="hud-header">
+      <div id="hud-top" aria-label="Ship Telemetry">
+        <div class="hud-brand">
+          <span class="brand-crest" aria-hidden="true">✦</span>
+          <div class="brand-text">
+            <h1 class="game-title">Starfarer's Charter</h1>
+            <span id="hud-sector" class="hud-sector">Calyx Reach</span>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-pill">
+            <span class="stat-label">Credits</span>
+            <strong id="hud-credits" class="stat-value">480</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Glory</span>
+            <strong id="hud-glory" class="stat-value">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Fleet</span>
+            <strong id="hud-fleet" class="stat-value">Fleet: 1/3</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Speed</span>
+            <strong id="hud-speed" class="stat-value">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-bars">
+          <div class="bar-group">
+            <div class="bar-head">
+              <span>Hull</span>
+              <span id="hud-hull">120/120</span>
+            </div>
+            <div class="bar-track" role="progressbar" aria-label="Flagship Hull">
+              <div id="hud-hull-bar" class="bar-fill hull-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-head">
+              <span>Shield</span>
+              <span id="hud-shield">70/70</span>
+            </div>
+            <div class="bar-track" role="progressbar" aria-label="Flagship Shield">
+              <div id="hud-shield-bar" class="bar-fill shield-fill" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav id="hud-nav" aria-label="Charter Navigation">
+        <button id="btn-chart" type="button" class="nav-btn">Chart</button>
+        <button id="btn-fleet" type="button" class="nav-btn">Fleet</button>
+        <button id="btn-log" type="button" class="nav-btn">Log</button>
+        <button id="btn-mute" type="button" class="nav-btn" aria-pressed="false">Sound: On</button>
+        <button id="btn-menu" type="button" class="nav-btn">Menu</button>
+      </nav>
+    </header>
+
+    <!-- Collapsible Charter & Flight Manual (open by default on first visit) -->
+    <aside id="manual-panel" aria-label="Charter and Flight Manual">
+      <div class="manual-header">
+        <h2 id="manual-title">Charter &amp; Flight Manual</h2>
+        <button id="btn-toggle-manual" type="button" class="manual-toggle-btn" aria-expanded="true" aria-controls="manual-body">Hide Manual</button>
+      </div>
+      <div id="manual-body">
+        <p>
+          Welcome aboard the <strong>CSV Meridian</strong>, a commissioned free-trader and escort frigate operating under the Starfarer's Charter across the three frontier sectors of the Lantern Sea: <em>Calyx Reach</em>, <em>Pelagic Drift</em>, and <em>Aegis Verge</em>. Your mandate is simple to state and demanding to keep: chart the sea-lanes, broker contracts on isolated ports, assemble a loyal squadron, and defend your charter against corsairs and toll-barons.
+        </p>
+        <p>
+          <strong>Flight &amp; Navigation:</strong> On desktop, steer with <strong>W / A / S / D</strong> or the <strong>Arrow Keys</strong>, fire forward batteries with <strong>Space</strong> or left-click, cycle hostile contacts with <strong>Tab</strong>, and press <strong>E</strong> to land when inside a planet's approach ring. On touch devices, use the bottom-left thumbstick to vector thrust and the right-hand buttons to acquire targets and fire. Your scanner ring marks nearby worlds, jump gates, and incoming raiders.
+        </p>
+        <p>
+          <strong>Ports, Dossiers &amp; Contracts:</strong> Every inhabited world maintains a harbor dossier, repair berth, and local dispatch board. Landing near a planet opens its port interface where you can read its civic record, patch hull plating, and resolve authored charter dispatches. Each decision carries lasting consequences—altering your Credits, Glory, hull integrity, and standing in the Captain's Log as contracts, favours, or grudges.
+        </p>
+        <p>
+          <strong>Squadron &amp; Fleet Cap:</strong> Major shipyard ports—Vespera Anchorage, Thalassa Spires, and Orrery Bastion—commission escort hulls including swift <em>Lark</em> cutters, balanced <em>Halcyon</em> corvettes, and armored <em>Bastion</em> gunboats. Under Admiralty Charter law, a captain may command at most <strong>three vessels</strong>: your flagship plus two escorts (<strong>Fleet: 3/3</strong>). Escorts fly in formation, track your targets, and add their broadsides during fleet engagements.
+        </p>
+        <p>
+          <strong>Fleet Combat &amp; Recovery:</strong> Engage raiders directly or intercept skirmishes in open space. Watch enemy shield and hull readouts in the target bracket; stripping shields first lets your salvos cripple enemy hulls and earn Credits and Glory. Keep an eye on your thruster speed and turn rate during close-quarters broadsides so enemy gunboats cannot flank your stern. Should the Meridian's hull reach zero, an automated emergency buoy summons a salvage tug to tow your flagship back to the last visited port for a modest recovery fee—your charter never ends in a dead screen. Use sector jump gates or the Chart panel to cross between sectors; every meaningful action autosaves locally, and you may toggle sound or reset your voyage anytime from the Menu.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Active Target Bracket -->
+    <section id="target-hud" class="hidden" aria-label="Targeted Contact">
+      <div class="target-header">
+        <strong id="target-name">No Target</strong>
+        <span id="target-class" class="target-class">—</span>
+      </div>
+      <div class="target-bars">
+        <div class="bar-group">
+          <div class="bar-head">
+            <span>Target Hull</span>
+            <span id="target-hull">0/0</span>
+          </div>
+          <div class="bar-track">
+            <div id="target-hull-bar" class="bar-fill target-hull-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-head">
+            <span>Target Shield</span>
+            <span id="target-shield">0/0</span>
+          </div>
+          <div class="bar-track">
+            <div id="target-shield-bar" class="bar-fill target-shield-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contextual Space Action Buttons -->
+    <div id="hud-actions" aria-label="Contextual Actions">
+      <button id="btn-land" type="button" class="action-btn action-land hidden">Land on Planet</button>
+      <button id="btn-gate" type="button" class="action-btn action-gate hidden">Use Jump Gate</button>
+      <button id="btn-engage" type="button" class="action-btn action-engage">Engage Raiders</button>
+      <button id="btn-retreat" type="button" class="action-btn action-retreat hidden">Retreat</button>
+    </div>
+
+    <!-- Mobile / Touch Flight Controls -->
+    <div id="touch-controls" aria-label="Touch Flight Controls">
+      <div id="touch-joystick" role="application" aria-label="Flight Stick">
+        <div id="touch-stick-knob"></div>
+      </div>
+      <div class="touch-buttons">
+        <button id="btn-touch-target" type="button" class="touch-btn touch-btn-secondary">Target</button>
+        <button id="btn-touch-fire" type="button" class="touch-btn touch-btn-primary">Fire</button>
+      </div>
+    </div>
+
+    <!-- Modal & Toast Roots (managed by ui.js) -->
+    <div id="modal-root" aria-live="polite"></div>
+    <div id="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
